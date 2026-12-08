@@ -1,0 +1,78 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+    <div class="card-header">
+        <h4 class="mb-0">Formulario de Usuario</h4>
+    </div>
+    <div class="card-body">
+        @if (error) {
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+        }
+        <form (ngSubmit)="onSubmit()" #usuarioForm="ngForm">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre:</label>
+            <input
+            type="text"
+            class="form-control"
+            id="nombre"
+            name="nombre"
+            [(ngModel)]="usuario.nombre"
+            required
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="correo" class="form-label">Correo:</label>
+            <input
+            type="text"
+            class="form-control"
+            id="correo"
+            name="correo"
+            [(ngModel)]="usuario.correo"
+            required
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña:</label>
+            <input
+            type="text"
+            class="form-control"
+            id="password"
+            name="password"
+            [(ngModel)]="usuario.password"
+            required
+            />
+        </div>
+
+        <div class="mb-3 form-check">
+            <label for="estado" class="form-check-label">Estado (Activo)</label>
+            <input
+            type="checkbox"
+            class="form-check-input"
+            id="estado"
+            name="estado"
+            [(ngModel)]="usuario.estado"
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="idRol" class="form-label">Id Rol:</label>
+            <input
+            type="number"
+            class="form-control"
+            id="idRol"
+            name="idRol"
+            [(ngModel)]="usuario.idRol"
+            required
+            />
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="usuarioForm.invalid">
+            Guardar
+        </button>
+        </form>
+    </div>
+    </div>
+</div>

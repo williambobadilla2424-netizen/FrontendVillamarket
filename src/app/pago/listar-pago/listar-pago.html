@@ -1,0 +1,32 @@
+<div class='container'>
+    <h1 class='text-center'>Lista de pagos</h1>
+    <div class='container mt-3'>
+        <table class='table table-stripped'>
+            <thead class='table-dark'>
+                <tr>
+                    <th>id</th>
+                    <th>metodo</th>
+                    <th>estado</th>
+                    <th>fecha</th>
+                    <th>idPedido</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                @for(pago of pagos2; track pago.id){
+                <tr>
+                    <td>{{pago.id}}</td>
+                    <td>{{pago.metodo}}</td>
+                    <td>{{pago.estado}}</td>
+                    <td>{{pago.fecha}}</td>
+                    <td>{{pago.idPedido}}</td>
+                    <td>
+                        <a class="btn btn-warning" [routerLink]="['/actualizarPago',pago.id]">Actualizar</a>
+                        <button class="btn btn-danger" (click)="eliminar(pago.id)">ELiminar</button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

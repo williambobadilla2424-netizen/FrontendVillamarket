@@ -1,0 +1,30 @@
+<div class='container'>
+    <h1 class='text-center'>Lista de carritos:</h1>
+    <div class='container mt-3'>
+        <table class='table table-stripped'>
+            <thead class='table-dark'>
+                <tr>
+                    <th>id</th>
+                    <th>total</th>
+                    <th>idUsuario</th>
+                    <th>idProducto</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                @for(carrito of carritos2; track carrito.id){
+                <tr>
+                    <td>{{carrito.id}}</td>
+                    <td>{{carrito.total}}</td>
+                    <td>{{carrito.idUsuario}}</td>
+                    <td>{{carrito.idProducto}}</td>
+                    <td>
+                        <a class="btn btn-warning" [routerLink]="['/actualizarCarrito',carrito.id]">Actualizar</a>
+                        <button class="btn btn-danger" (click)="eliminar(carrito.id)">Eliminar</button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+    <div class="card-header">
+        <h4 class="mb-0">Formulario de carrito</h4>
+    </div>
+    <div class="card-body">
+        @if (error) {
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+        }
+        <form (ngSubmit)="onSubmit()" #carritoForm="ngForm">
+        <div class="mb-3">
+            <label for="total" class="form-label">Total:</label>
+            <input
+            type="number"
+            class="form-control"
+            id="total"
+            name="total"
+            [(ngModel)]="carrito.total"
+            required
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="idUsuario" class="form-label">Id Usuario:</label>
+            <input
+            type="number"
+            class="form-control"
+            id="idUsuario"
+            name="idUsuario"
+            [(ngModel)]="carrito.idUsuario"
+            required
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="idProducto" class="form-label">Id Producto:</label>
+            <input
+            type="number"
+            class="form-control"
+            id="idProducto"
+            name="idProducto"
+            [(ngModel)]="carrito.idProducto"
+            required
+            />
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="carritoForm.invalid">
+            Guardar
+        </button>
+        </form>
+    </div>
+    </div>
+</div>

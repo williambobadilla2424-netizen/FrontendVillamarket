@@ -1,0 +1,67 @@
+<div class="container mt-4">
+    <div class="card shadow-sm">
+    <div class="card-header">
+        <h4 class="mb-0">Formulario de productos</h4>
+    </div>
+    <div class="card-body">
+        @if (error) {
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+        }
+        <form (ngSubmit)="onSubmit()" #productoForm="ngForm">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre:</label>
+            <input
+            type="text"
+            class="form-control"
+            id="nombre"
+            name="nombre"
+            [(ngModel)]="producto.nombre"
+            required
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="precio" class="form-label">Precio:</label>
+            <input
+            type="number"
+            class="form-control"
+            id="precio"
+            name="precio"
+            [(ngModel)]="producto.precio"
+            required
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="cantidad" class="form-label">Cantidad:</label>
+            <input
+            type="number"
+            class="form-control"
+            id="cantidad"
+            name="cantidad"
+            [(ngModel)]="producto.cantidad"
+            required
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="idCategoria" class="form-label">Id Categoria:</label>
+            <input
+            type="number"
+            class="form-control"
+            id="idCategoria"
+            name="idCategoria"
+            [(ngModel)]="producto.idCategoria"
+            required
+            />
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="productoForm.invalid">
+            Guardar
+        </button>
+        </form>
+    </div>
+    </div>
+</div>

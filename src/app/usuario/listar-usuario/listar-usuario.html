@@ -1,0 +1,34 @@
+<div class='container'>
+    <h1 class='text-center'>Lista de usuarios</h1>
+    <div class='container mt-3'>
+        <table class='table table-stripped'>
+            <thead class='table-dark'>
+                <tr>
+                    <th>id</th>
+                    <th>nombre</th>
+                    <th>correo</th>
+                    <th>contraseña</th>
+                    <th>estado</th>
+                    <th>idRol</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                @for(usuario of usuarios2; track usuario.id){
+                <tr>
+                    <td>{{usuario.id}}</td>
+                    <td>{{usuario.nombre}}</td>
+                    <td>{{usuario.correo}}</td>
+                    <td>{{usuario.password}}</td>
+                    <td>{{usuario.estado}}</td>
+                    <td>{{usuario.idRol}}</td>
+                    <td>
+                        <a class="btn btn-warning" [routerLink]="['/actualizarUsuario',usuario.id]">Actualizar</a>
+                        <button class="btn btn-danger" (click)="eliminar(usuario.id)">Eliminar</button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

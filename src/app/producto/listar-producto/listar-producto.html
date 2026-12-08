@@ -1,0 +1,32 @@
+<div class='container'>
+    <h1 class='text-center'>Lista de productos</h1>
+    <div class='container mt-3'>
+        <table class='table table-stripped'>
+            <thead class='table-dark'>
+                <tr>
+                    <th>id</th>
+                    <th>nombre</th>
+                    <th>precio</th>
+                    <th>cantidad</th>
+                    <th>idCategoria</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                @for(producto of productos2; track producto.id){
+                <tr>
+                    <td>{{producto.id}}</td>
+                    <td>{{producto.nombre}}</td>
+                    <td>{{producto.precio}}</td>
+                    <td>{{producto.cantidad}}</td>
+                    <td>{{producto.idCategoria}}</td>
+                    <td>
+                        <a class="btn btn-warning" [routerLink]="['/actualizarProducto',producto.id]">Actualizar</a>
+                        <button class="btn btn-danger" (click)="eliminar(producto.id)">ELiminar</button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

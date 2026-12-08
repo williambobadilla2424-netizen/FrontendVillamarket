@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h4 class="mb-0">Formulario de Pago</h4>
+    </div>
+    <div class="card-body">
+      @if (error) {
+        <div class="alert alert-danger" role="alert">
+          {{ error }}
+        </div>
+      }
+      <form (ngSubmit)="onSubmit()" #pagoForm="ngForm">
+        <div class="mb-3">
+          <label for="metodo" class="form-label">Metodo:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="metodo"
+            name="metodo"
+            [(ngModel)]="pago.metodo"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="estado" class="form-label">Estado:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="estado"
+            name="estado"
+            [(ngModel)]="pago.estado"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="fecha" class="form-label">Fecha:</label>
+          <input
+            type="date"
+            class="form-control"
+            id="fecha"
+            name="fecha"
+            [(ngModel)]="pago.fecha"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="idPedido" class="form-label">Id Pedido:</label>
+          <input
+            type="number"
+            class="form-control"
+            id="idPedido"
+            name="idPedido"
+            [(ngModel)]="pago.idPedido"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="pagoForm.invalid">
+          Guardar
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
